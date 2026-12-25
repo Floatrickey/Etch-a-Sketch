@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('color-scheme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+      }
+    } catch {}
+  </script>
+  <title>Etch-a-Sketch</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__info">
+      <h1 class="topbar__title">Etch-a-Sketch</h1>
+      <p class="topbar__status" id="grid-status" aria-live="polite">16 × 16 · 256 kotak</p>
+    </div>
+
+    <div class="topbar__actions">
+      <label class="theme-switch" for="theme-toggle" title="Ganti mode terang / gelap">
+        <span class="theme-switch__icon theme-switch__icon--sun" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </span>
+        <span class="visually-hidden">Mode gelap</span>
+        <input type="checkbox" id="theme-toggle" class="theme-switch__input" switch>
+        <span class="theme-switch__icon theme-switch__icon--moon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+          </svg>
+        </span>
+      </label>
+      <button
+        type="button"
+        class="btn btn--primary"
+        id="resize-btn"
+        command="show-modal"
+        commandfor="grid-size-dialog"
+      >
+        Ubah Ukuran Grid
+      </button>
+      <button type="button" class="btn btn--secondary" id="clear-btn">
+        Bersihkan
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <figure class="toy" aria-label="Papan gambar Etch-a-Sketch">
+      <div class="toy__screen">
+        <div
+          id="grid"
+          class="grid"
+          role="img"
+          aria-label="Kanvas grid Etch-a-Sketch 16 kali 16. Arahkan kursor untuk mewarnai kotak dengan warna RGB acak."
+        ></div>
+      </div>
+
+      <figcaption class="toy__controls" aria-hidden="true">
+        <div class="knob knob--left" id="knob-x"></div>
+        <span class="toy__brand">Etch-a-Sketch</span>
+        <div class="knob knob--right" id="knob-y"></div>
+      </figcaption>
+    </figure>
+
+    <p class="workspace__hint">
+      Gerakkan mouse di atas papan untuk menggambar jejak piksel RGB acak.
+    </p>
+  </main>
+
+  <dialog id="grid-size-dialog" class="modal" closedby="any" aria-labelledby="dialog-title">
+    <form id="grid-size-form" class="modal__form" method="dialog">
+      <h1 id="dialog-title" class="modal__title">Atur Ukuran Grid Baru</h1>
+
+      <div class="field">
+        <label for="grid-size-input" class="field__label">Jumlah kotak per sisi</label>
+        <span id="grid-size-hint" class="field__hint">
+          Masukkan bilangan bulat antara 1 sampai 100 (maks. 10.000 kotak agar tetap lancar).
+        </span>
+        <input
+          type="number"
+          id="grid-size-input"
+          name="gridSize"
+          class="field__input"
+          min="1"
+          max="100"
+          step="1"
+          inputmode="numeric"
+          required
+          autofocus
+          aria-describedby="grid-size-hint"
+          data-error="grid-size-error"
+        >
+        <div id="grid-size-error" class="field__error">
+          <span role="img" aria-label="Error">⚠</span>
+          <span id="grid-size-error-text">Masukkan bilangan bulat antara 1 sampai 100.</span>
+        </div>
+      </div>
+
+      <div class="modal__actions">
+        <button
+          type="button"
+          class="btn btn--secondary"
+          id="cancel-dialog-btn"
+          command="close"
+          commandfor="grid-size-dialog"
+        >
+          Batal
+        </button>
+        <button type="submit" class="btn btn--primary" value="confirm">
+          Terapkan Grid
+        </button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
